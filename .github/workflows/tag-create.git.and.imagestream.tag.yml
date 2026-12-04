@@ -21,6 +21,8 @@ on:
 jobs:
   openshift-ci-cd:
     name: Tag Image
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     environment: dev
 
