@@ -101,8 +101,8 @@ public class PdfController : ControllerBase
                 // Footer
                 if (request.InsertPageNumbers == true)
                 {
-                    var regularFont = new XFont("Arimo", 10, XFontStyleEx.Regular);
-                    var boldFont = new XFont("Arimo", 10, XFontStyleEx.Bold);
+                    var regularFont = new XFont("Arimo", 11, XFontStyleEx.Regular);
+                    var boldFont = new XFont("Arimo", 11, XFontStyleEx.Bold);
 
                     string part1 = "Page ";
                     string part2 = (i + 1).ToString();
