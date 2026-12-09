@@ -91,7 +91,7 @@ public class PdfController : ControllerBase
                         
 
                         gfx.DrawString(header.HeaderText,
-                            new XFont("Arimo", 10, header.IsBold == true ? XFontStyleEx.Bold: XFontStyleEx.Regular),
+                            new XFont("Arimo", 11, header.IsBold == true ? XFontStyleEx.Bold: XFontStyleEx.Regular),
                             XBrushes.Black,
                             new XRect(20, 20, page.Width - 40, 40),
                             alignment);
