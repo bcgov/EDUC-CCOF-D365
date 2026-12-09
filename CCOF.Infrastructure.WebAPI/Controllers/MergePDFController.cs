@@ -91,7 +91,7 @@ public class PdfController : ControllerBase
                         
 
                         gfx.DrawString(header.HeaderText,
-                            new XFont("Calibri", 10, header.IsBold == true ? XFontStyleEx.Bold: XFontStyleEx.Regular),
+                            new XFont("Arimo", 11, header.IsBold == true ? XFontStyleEx.Bold: XFontStyleEx.Regular),
                             XBrushes.Black,
                             new XRect(20, 20, page.Width - 40, 40),
                             alignment);
@@ -99,12 +99,53 @@ public class PdfController : ControllerBase
 
                 }
                 // Footer
-                if (request.InsertPageNumbers == true)                   
-                    gfx.DrawString($"Page {i + 1} of {outputDocument.PageCount}",
-                        new XFont("Calibri", 10, XFontStyleEx.Regular),
+                if (request.InsertPageNumbers == true)
+                {
+                    var regularFont = new XFont("Arimo", 11, XFontStyleEx.Regular);
+                    var boldFont = new XFont("Arimo", 11, XFontStyleEx.Bold);
+
+                    string part1 = "Page ";
+                    string part2 = (i + 1).ToString();
+                    string part3 = " of ";
+                    string part4 = outputDocument.PageCount.ToString();
+
+                    // Measure each segment
+                    double w1 = gfx.MeasureString(part1, regularFont).Width;
+                    double w2 = gfx.MeasureString(part2, boldFont).Width;
+                    double w3 = gfx.MeasureString(part3, regularFont).Width;
+                    double w4 = gfx.MeasureString(part4, boldFont).Width;
+
+                    double totalWidth = w1 + w2 + w3 + w4;
+
+                    // Match the original BottomCenter alignment area:
+                    // XRect(20, page.Height - 40, page.Width - 40, 20)
+                    double startX = 20 + ((page.Width - 40) - totalWidth) / 2;
+                    double y = page.Height - 25;
+
+                    gfx.DrawString(
+                        part1,
+                        regularFont,
                         XBrushes.Black,
-                        new XRect(20, page.Height - 40, page.Width - 40, 20),
-                        XStringFormats.BottomCenter);
+                        new XPoint(startX, y));
+
+                    gfx.DrawString(
+                        part2,
+                        boldFont,
+                        XBrushes.Black,
+                        new XPoint(startX + w1, y));
+
+                    gfx.DrawString(
+                        part3,
+                        regularFont,
+                        XBrushes.Black,
+                        new XPoint(startX + w1 + w2, y));
+
+                    gfx.DrawString(
+                        part4,
+                        boldFont,
+                        XBrushes.Black,
+                        new XPoint(startX + w1 + w2 + w3, y));
+                }
             }
             using var outputStream = new MemoryStream();
             outputDocument.Save(outputStream);

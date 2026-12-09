@@ -11,8 +11,8 @@ public class CustomFontResolver : IFontResolver
         // Load font data once
         _fontData["OpenSans#Regular"] = File.ReadAllBytes("Fonts/OpenSans-Regular.ttf");
         _fontData["OpenSans#Bold"] = File.ReadAllBytes("Fonts/OpenSans-Bold.ttf");
-        _fontData["Calibri#Regular"] = File.ReadAllBytes("Fonts/Calibri-Regular.ttf");
-        _fontData["Calibri#Bold"] = File.ReadAllBytes("Fonts/Calibri-Bold.ttf");
+        _fontData["Arimo#Regular"] = File.ReadAllBytes("Fonts/Arimo-Regular.ttf");
+        _fontData["Arimo#Bold"] = File.ReadAllBytes("Fonts/Arimo-Bold.ttf");
     }
 
     public byte[] GetFont(string faceName)
@@ -32,12 +32,12 @@ public class CustomFontResolver : IFontResolver
             else
                 return new FontResolverInfo("OpenSans#Regular");
         }
-        if (familyName.Equals("Calibri", StringComparison.OrdinalIgnoreCase))
+        if (familyName.Equals("Arimo", StringComparison.OrdinalIgnoreCase))
         {
             if (isBold)
-                return new FontResolverInfo("Calibri#Bold");
+                return new FontResolverInfo("Arimo#Bold");
             else
-                return new FontResolverInfo("Calibri#Regular");
+                return new FontResolverInfo("Arimo#Regular");
         }
         // Fallback to default
         return PlatformFontResolver.ResolveTypeface(familyName, isBold, isItalic);

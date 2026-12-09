@@ -52,10 +52,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Fonts\Calibri-Bold.ttf">
+    <None Update="Fonts\Arimo-Bold.ttf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Fonts\Calibri-Regular.ttf">
+    <None Update="Fonts\Arimo-Regular.ttf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Fonts\OpenSans-Bold.ttf">
