@@ -499,6 +499,9 @@
                                           <Parameter Name="ApplicationCCFRIID">
                                             <Value>=Fields!ccof_ccfriValue.Value</Value>
                                           </Parameter>
+                                          <Parameter Name="ChangeActionMTFI">
+                                            <Value>=Fields!ccof_change_request_mtfiid.Value</Value>
+                                          </Parameter>
                                         </Parameters>
                                         <OmitBorderOnPageBreak>true</OmitBorderOnPageBreak>
                                         <Style>
@@ -508,6 +511,7 @@
                                         </Style>
                                       </Subreport>
                                       <ColSpan>3</ColSpan>
+                                      <rd:Selected>true</rd:Selected>
                                     </CellContents>
                                   </TablixCell>
                                   <TablixCell />
@@ -867,7 +871,7 @@ Intentionally supplying information that is false or misleading with respect to 
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Textbox4</rd:DefaultName>
-                <Left>0.02665in</Left>
+                <Left>0.04164in</Left>
                 <Height>3.05209in</Height>
                 <Width>8.20838in</Width>
                 <ZIndex>1</ZIndex>
