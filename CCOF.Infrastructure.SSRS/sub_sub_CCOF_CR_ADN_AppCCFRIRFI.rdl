@@ -1529,7 +1529,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Other Sources of Ministry Funding</Value>
+                    <Value>Other Sources of  Funding</Value>
                     <Style>
                       <FontFamily>Arial</FontFamily>
                     </Style>
@@ -1540,7 +1540,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Have you applied for any other sources of Ministry Funding (e.g., BC Maintenance Fund, Start-Up Grants) for any of the expenses you listed? </Value>
+                    <Value>Have you applied for any other sources of Ministry Funding (e.g., BC Maintenance Fund, Start-Up Grants) or submitted an insurance claim for any of the expenses you listed? </Value>
                     <Style>
                       <FontFamily>Arial</FontFamily>
                       <FontSize>8pt</FontSize>
@@ -1643,7 +1643,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Application Date</Value>
+                                  <Value>Application/Claim Date</Value>
                                   <Style>
                                     <FontFamily>Arial</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1676,7 +1676,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Status of Application</Value>
+                                  <Value>Status of  Application/Claim</Value>
                                   <Style>
                                     <FontFamily>Arial</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -5301,10 +5301,26 @@
             <TablixRowHierarchy>
               <TablixMembers>
                 <TablixMember />
+                <TablixMember>
+                  <Visibility>
+                    <Hidden>=Not(
+    Trim(CStr(First(Fields!ccof_pseinclusioneligibleexpenseandpolicy.Value, "AppCCFRIRFI"))) = "Yes"
+    OrElse
+    Trim(CStr(First(Fields!ccof_pseinclusioneligibleexpenseandpolicy.Value, "AppCCFRIRFI"))) = "1"
+)</Hidden>
+                  </Visibility>
+                </TablixMember>
                 <TablixMember />
                 <TablixMember />
-                <TablixMember />
-                <TablixMember />
+                <TablixMember>
+                  <Visibility>
+                    <Hidden>=Not(
+    Trim(CStr(First(Fields!ccof_pseinclusionstaffexpenses.Value, "AppCCFRIRFI"))) = "Yes"
+    OrElse
+    Trim(CStr(First(Fields!ccof_pseinclusionstaffexpenses.Value, "AppCCFRIRFI"))) = "1"
+)</Hidden>
+                  </Visibility>
+                </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>AppCCFRIRFI</DataSetName>

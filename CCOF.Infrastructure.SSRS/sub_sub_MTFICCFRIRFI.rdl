@@ -4907,6 +4907,9 @@
             <Height>2.76042in</Height>
             <Width>8.39721in</Width>
             <ZIndex>11</ZIndex>
+            <Visibility>
+              <Hidden>=Val(First(Fields!PY_ccof_programyearnumber.Value, "AppCCFRIChangeActionMTFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumber.Value, "AppCCFRIChangeActionMTFI") &amp; "") &gt;= 17</Hidden>
+            </Visibility>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -5336,6 +5339,9 @@
             <Height>1in</Height>
             <Width>8.42892in</Width>
             <ZIndex>12</ZIndex>
+            <Visibility>
+              <Hidden>=Val(First(Fields!PY_ccof_programyearnumber.Value, "AppCCFRIChangeActionMTFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumber.Value, "AppCCFRIChangeActionMTFI") &amp; "") &gt;= 17</Hidden>
+            </Visibility>
             <Style>
               <Border>
                 <Style>None</Style>

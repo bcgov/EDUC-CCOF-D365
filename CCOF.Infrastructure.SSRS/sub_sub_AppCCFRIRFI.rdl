@@ -1532,7 +1532,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Other Sources of Ministry Funding</Value>
+                    <Value>Other Sources of Funding</Value>
                     <Style>
                       <FontFamily>Arial</FontFamily>
                     </Style>
@@ -1543,7 +1543,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Have you applied for any other sources of Ministry Funding (e.g., BC Maintenance Fund, Start-Up Grants) for any of the expenses you listed?</Value>
+                    <Value>Have you applied for any other sources of Ministry Funding (e.g., BC Maintenance Fund, Start-Up Grants) or submitted an insurance claim for any of the expenses you listed?</Value>
                     <Style>
                       <FontFamily>Arial</FontFamily>
                       <FontSize>8pt</FontSize>
@@ -1604,7 +1604,7 @@
                   <Width>2.55792in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.39125in</Width>
+                  <Width>1.39124in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.67597in</Width>
@@ -1664,7 +1664,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Application Date</Value>
+                                  <Value>Application/Claim Date</Value>
                                   <Style>
                                     <FontFamily>Arial</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1698,7 +1698,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Status of Application</Value>
+                                  <Value>Status of Application/Claim</Value>
                                   <Style>
                                     <FontFamily>Arial</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1986,7 +1986,7 @@
             <Top>2.10556in</Top>
             <Left>0.05869in</Left>
             <Height>0.4in</Height>
-            <Width>8.39722in</Width>
+            <Width>8.39721in</Width>
             <ZIndex>3</ZIndex>
             <Style>
               <Border>
@@ -4962,10 +4962,26 @@
             <TablixRowHierarchy>
               <TablixMembers>
                 <TablixMember />
+                <TablixMember>
+                  <Visibility>
+                    <Hidden>=Not(
+    Trim(CStr(First(Fields!ccof_pseinclusioneligibleexpenseandpolicy.Value, "AppCCFRIRFI"))) = "Yes"
+    OrElse
+    Trim(CStr(First(Fields!ccof_pseinclusioneligibleexpenseandpolicy.Value, "AppCCFRIRFI"))) = "1"
+)</Hidden>
+                  </Visibility>
+                </TablixMember>
                 <TablixMember />
                 <TablixMember />
-                <TablixMember />
-                <TablixMember />
+                <TablixMember>
+                  <Visibility>
+                    <Hidden>=Not(
+    Trim(CStr(First(Fields!ccof_pseinclusionstaffexpenses.Value, "AppCCFRIRFI"))) = "Yes"
+    OrElse
+    Trim(CStr(First(Fields!ccof_pseinclusionstaffexpenses.Value, "AppCCFRIRFI"))) = "1"
+)</Hidden>
+                  </Visibility>
+                </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>AppCCFRIRFI</DataSetName>
@@ -4975,12 +4991,7 @@
             <Width>8.39721in</Width>
             <ZIndex>11</ZIndex>
             <Visibility>
-              <Hidden>=Val(
-    First(
-        Fields!PY_ccof_programyearnumberValue.Value,
-        "AppCCFRIRFI"
-    ) &amp; ""
-) &lt; 8</Hidden>
+              <Hidden>=Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &gt; 16</Hidden>
             </Visibility>
             <Style>
               <Border>
@@ -5412,12 +5423,7 @@
             <Width>8.42892in</Width>
             <ZIndex>12</ZIndex>
             <Visibility>
-              <Hidden>=Val(
-    First(
-        Fields!PY_ccof_programyearnumberValue.Value,
-        "AppCCFRIRFI"
-    ) &amp; ""
-) &lt; 8</Hidden>
+              <Hidden>=Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &gt; 16</Hidden>
             </Visibility>
             <Style>
               <Border>
@@ -5429,7 +5435,7 @@
         <Height>16.19319in</Height>
         <Style />
       </Body>
-      <Width>8.58559in</Width>
+      <Width>8.88269in</Width>
       <Page>
         <PageWidth>11.5in</PageWidth>
         <LeftMargin>1in</LeftMargin>
