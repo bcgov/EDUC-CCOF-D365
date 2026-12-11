@@ -672,11 +672,8 @@
       <Query>
         <DataSourceName>CRM</DataSourceName>
         <QueryParameters>
-          <QueryParameter Name="@FacilityID">
-            <Value>=Parameters!FacilityID.Value</Value>
-          </QueryParameter>
-          <QueryParameter Name="@ApplicationID">
-            <Value>=Parameters!ApplicationID.Value</Value>
+          <QueryParameter Name="@ApplicationCCFRIID">
+            <Value>=Parameters!ApplicationCCFRIID.Value</Value>
           </QueryParameter>
         </QueryParameters>
         <CommandText>&lt;fetch&gt;
@@ -691,13 +688,8 @@
     &lt;link-entity name="ccof_rfipfi" from="ccof_rfipfiid" to="ccof_rfiparentfeeincrease_inclusion" link-type="inner" alias="rfi"&gt;
       &lt;link-entity name="ccof_applicationccfri" from="ccof_applicationccfriid" to="ccof_applicationccfri" link-type="inner" alias="appccfri"&gt;
         &lt;filter&gt;
-          &lt;condition attribute="ccof_facility" operator="eq" value="@FacilityID" /&gt;
+          &lt;condition attribute="ccof_applicationccfriid" operator="eq" value="@ApplicationCCFRIID" /&gt;
         &lt;/filter&gt;
-        &lt;link-entity name="ccof_application" from="ccof_applicationid" to="ccof_application" link-type="inner" alias="app"&gt;
-          &lt;filter&gt;
-            &lt;condition attribute="ccof_applicationid" operator="eq" value="@ApplicationID" /&gt;
-          &lt;/filter&gt;
-        &lt;/link-entity&gt;
       &lt;/link-entity&gt;
     &lt;/link-entity&gt;
   &lt;/entity&gt;
@@ -5379,14 +5371,6 @@
       </DefaultValue>
       <Prompt>Applicaiton CCFRIID</Prompt>
     </ReportParameter>
-    <ReportParameter Name="FacilityID">
-      <DataType>String</DataType>
-      <Prompt>Facility ID</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="ApplicationID">
-      <DataType>String</DataType>
-      <Prompt>Application ID</Prompt>
-    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -5397,16 +5381,6 @@
           <ColumnIndex>3</ColumnIndex>
           <RowIndex>0</RowIndex>
           <ParameterName>ApplicationCCFRIID</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>1</RowIndex>
-          <ParameterName>FacilityID</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>1</RowIndex>
-          <ParameterName>ApplicationID</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>2</ColumnIndex>
