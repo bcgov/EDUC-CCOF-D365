@@ -1529,7 +1529,19 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Other Sources of  Funding</Value>
+                    <Value>Other Sources of </Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=IIf(Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &gt; 16, "", "Ministry")</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value> Funding</Value>
                     <Style>
                       <FontFamily>Arial</FontFamily>
                     </Style>
@@ -1540,7 +1552,25 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Have you applied for any other sources of Ministry Funding (e.g., BC Maintenance Fund, Start-Up Grants) or submitted an insurance claim for any of the expenses you listed? </Value>
+                    <Value>Have you applied for any other sources of Ministry Funding (e.g., BC Maintenance Fund, Start-Up Grants)  </Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>Gray</Color>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=IIf(Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &gt; 16, " or submitted an insurance claim", " ")</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>Gray</Color>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value> for any of the expenses you listed? </Value>
                     <Style>
                       <FontFamily>Arial</FontFamily>
                       <FontSize>8pt</FontSize>
@@ -1608,7 +1638,17 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Funding Program</Value>
+                                  <Value>Funding Program </Value>
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>8pt</FontSize>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>Gray</Color>
+                                  </Style>
+                                </TextRun>
+                                <TextRun>
+                                  <Value>=IIf(Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &gt; 16, "or Insurer", " ")</Value>
                                   <Style>
                                     <FontStyle>Normal</FontStyle>
                                     <FontFamily>Arial</FontFamily>
@@ -1643,7 +1683,23 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Application/Claim Date</Value>
+                                  <Value>Application</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>8pt</FontSize>
+                                    <Color>Gray</Color>
+                                  </Style>
+                                </TextRun>
+                                <TextRun>
+                                  <Value>=IIf(Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &gt; 16, "/Claim", " ")</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>8pt</FontSize>
+                                    <Color>Gray</Color>
+                                  </Style>
+                                </TextRun>
+                                <TextRun>
+                                  <Value> Date</Value>
                                   <Style>
                                     <FontFamily>Arial</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -1676,7 +1732,16 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Status of  Application/Claim</Value>
+                                  <Value>Status of  Application</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>8pt</FontSize>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>Gray</Color>
+                                  </Style>
+                                </TextRun>
+                                <TextRun>
+                                  <Value>=IIf(Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &lt; 8 Or Val(First(Fields!PY_ccof_programyearnumberValue.Value, "AppCCFRIRFI") &amp; "") &gt; 16, "/Claim", " ")</Value>
                                   <Style>
                                     <FontFamily>Arial</FontFamily>
                                     <FontSize>8pt</FontSize>
